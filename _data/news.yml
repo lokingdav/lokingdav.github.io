@@ -1,0 +1,116 @@
+# News timeline, newest first. Shown on /in-the-news/ (all) and the home page (first 4).
+# type: milestone | paper | talk | award   (sets the dot on the timeline)
+# highlight: true  gives the item a gold card.
+# icon: optional line icon name (see _includes/site/icon.html); defaults by type.
+# org: optional key from _data/orgs.yml; shows that organisation's logo instead of the icon.
+# Dates are display text; `year` groups the timeline.
+
+- year: 2026
+  date: "2026"
+  type: paper
+  title: "“CASHEWS: Source Preprocessor for LLM-based Malicious Package Detection” accepted to USENIX Security 2027"
+  org: usenix
+  body: "With Jean-Charles Noirot Ferrand, Anders Møller and Alexandros Kapravelos."
+  link: { label: "Read on arXiv", url: "https://arxiv.org/abs/2609.18862" }
+
+- year: 2026
+  date: "2026"
+  type: milestone
+  title: "Defended my Ph.D. Dissertation"
+  org: ncstate
+  icon: cap
+  body: "Defended my Ph.D. dissertation titled \"Retrofitting Telephone Networks for Authenticity, Privacy, and Accountability\" at North Carolina State University. Thank you to my advisor Brad Reaves, my committee and the WSPR Lab."
+
+- year: 2026
+  date: "2026"
+  type: award
+  title: "Received The Purple Shield for security work at Socket Inc."
+  org: socket
+
+- year: 2026
+  date: "2026"
+  type: milestone
+  title: "Joined the program committee of ACM Web Conference (WWW) 2027"
+  org: acm
+
+- year: 2026
+  date: "2026"
+  type: paper
+  title: "“Characterizing the Deployment of the STIR/SHAKEN Telephone Network PKI” accepted to ACM IMC 2026"
+  org: acm
+  body: "With Hamim Hamid and Bradley Reaves."
+
+- year: 2026
+  date: "Jun 2026"
+  type: milestone
+  title: "Joined Socket Labs as a Research Engineer"
+  org: socket
+  icon: briefcase
+  body: "Working on software supply chain security: AI-driven detection of malicious open-source packages."
+
+- year: 2026
+  date: "2026"
+  type: milestone
+  title: "Joined the program committee of USENIX Security 2027"
+  org: usenix
+
+- year: 2026
+  date: "Jan 2026"
+  type: paper
+  title: "Preprint: Multi-Agent Taint Specification Extraction for Vulnerability Detection"
+  link: { label: "See it in Research", url: "/research/" }
+
+- year: 2025
+  date: "Sep 18, 2025 · Herndon, VA"
+  type: talk
+  title: "Invited talk at SIPNOC 2025"
+  org: sipforum
+  body: "Presented Secure and Efficient Out-of-Band Call Metadata Transmission to VoIP and telecom operators at the [SIP Network Operators Conference](https://www.sipforum.org/news-events/sipnoc-2025-overview/)."
+
+- year: 2025
+  date: "Jul 2, 2025"
+  type: paper
+  title: "“How to Recover a Cryptographic Secret From the Cloud” accepted to ACM CCS 2025"
+  org: acm
+  body: "With Chris Orsini, Alessandra Scafuro and Tanner Verber."
+
+- year: 2025
+  date: "May 12, 2025"
+  type: award
+  title: "Awarded the $3,000 College of Engineering Summer Graduate Merit Award"
+  org: ncstate
+  body: "A $3,000 prize, awarded to a small group of graduate students across NC State’s College of Engineering."
+
+- year: 2025
+  date: "Apr 16, 2025"
+  type: talk
+  title: "Invited talk on Jäger at the North Carolina Annual Cybersecurity Symposium"
+
+- year: 2025
+  date: "Mar 14, 2025"
+  type: paper
+  title: "“Towards Declarative Blockchains” accepted to IEEE ICBC 2025"
+  org: ieee
+  body: "With Kemafor Anyanwu and Sogolsadat Mansouri."
+
+- year: 2024
+  date: "Oct 16, 2024 · Salt Lake City"
+  type: award
+  highlight: true
+  title: "Jäger wins two awards at ACM CCS 2024"
+  org: acm
+  body: "Distinguished Paper Award and Distinguished Artifact Award for Jäger: Automated Telephone Call Traceback."
+  link: { label: "Read about the week", url: "/posts/2024/10/17-acm-ccs-24/" }
+
+- year: 2024
+  date: "Oct 10, 2024"
+  type: talk
+  title: "Presented Jäger at ACM CCS 2024"
+  org: acm
+  link: { label: "Slides (.pptx)", url: "/files/jager-slides.pptx" }
+
+- year: 2024
+  date: "Sep 23, 2024"
+  type: paper
+  title: "“Jäger: Automated Telephone Call Traceback” accepted to ACM CCS 2024"
+  org: acm

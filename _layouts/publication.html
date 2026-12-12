@@ -1,0 +1,26 @@
+---
+layout: default
+---
+{% assign ar = site.data.research_areas | where: "name", page.area | first %}
+<article class="wrap wrap--narrow paper">
+  {% if ar %}<div class="paper-art">{% include site/area-art.html key=ar.key %}</div>{% endif %}
+  <a class="back-link" href="{{ base_path }}/research/">← Research</a>
+  <header class="paper-head">
+    <div class="chips">
+      {% if ar %}<span class="chip chip--area" style="--a: {{ ar.color }}; --a-bg: {{ ar.bg }}">{% include site/icon.html name=ar.icon %}{{ ar.name }}</span>{% endif %}
+      <span class="chip chip--venue">{% include site/venue-key.html venue=page.venue_short %}{% if vkey != "" %}<img class="mark" src="{{ base_path }}/images/logos/{{ site.data.orgs[vkey].logo }}" alt="">{% endif %}{{ page.venue_short | default: page.venue }} {{ page.date | date: "%Y" }}</span>
+      <span class="mono muted">{% if page.category == "preprints" %}Preprint{% else %}Conference paper{% endif %}</span>
+      {% for award in page.awards %}<span class="chip chip--award">★ {{ award }}</span>{% endfor %}
+    </div>
+    <h1 class="paper-title">{{ page.title }}</h1>
+    {% if page.authors %}<p class="paper-authors">{% include site/authors.html authors=page.authors %}</p>{% endif %}
+    <p class="paper-venue">{{ page.venue }}</p>
+    {% if page.links.size > 0 %}
+    <div class="btn-row">{% for l in page.links %}<a class="btn btn--ghost" href="{{ l.url }}">{% include site/link-icon.html label=l.label %}{{ l.label }}</a>{% endfor %}</div>
+    {% endif %}
+  </header>
+  <section class="paper-abstract">
+    <h2 class="eyebrow">Abstract</h2>
+    <div class="prose">{{ content }}</div>
+  </section>
+</article>

@@ -1,23 +1,33 @@
 ---
 permalink: /
-title: "About Me"
-excerpt: "David L. Adei, Ph.D. Candidate in Computer Science at NC State, specializing in security and privacy."
-author_profile: true
-redirect_from: 
+layout: home
+nav_id: home
+title: "Welcome"
+excerpt: "David L. Adei, Ph.D. Research engineer at Socket Labs working on software supply chain security."
+redirect_from:
   - /about/
   - /about.html
+eyebrow: "Research engineer · Security"
+lede: "I build systems that keep people and software safe from abuse"
+photo: "new-profile-cutout.png"
+education: "**Ph.D.** Computer Science, North Carolina State University"
+highlight:
+  eyebrow: "Now · Socket Labs"
+  logo: "socket.png"
+  text: "Research engineer on software supply chain security, using AI to catch malicious open-source packages before they reach developers."
+  link_label: "About Socket Labs"
+  url: "https://socket.dev/labs"
+themes:
+  - area: "Software supply chain security"
+    key: "supply"
+    title: "AI that catches malicious packages"
+    work: "CASHEWS · SemTaint"
+  - area: "Applied cryptography"
+    key: "crypto"
+    title: "Owning your secrets, even in the cloud"
+    work: "Secret Recovery (CCS 2025)"
+  - area: "Telephony security"
+    key: "telephony"
+    title: "Tracing and authenticating phone calls"
+    work: "Jäger · Sidecar · STIR/SHAKEN PKI"
 ---
-
-I am a security researcher dedicated to building systems that protect people from fraud and privacy invasions. My current focus is on retrofitting the global telephone network, where I develop new defenses to combat robocalls and authenticate callers.
-
-I am a Ph.D. candidate in the [Computer Science Department](https://www.csc.ncsu.edu/){:target="_blank"} at [North Carolina State University](https://www.ncsu.edu/){:target="_blank"}, where I am a member of the [Wolfpack Security and Privacy Research (WSPR) Lab](https://wspr.csc.ncsu.edu/people.html){:target="_blank"}, advised by [Dr. Brad Reaves](https://bradreaves.net){:target="_blank"}.
-
-My foundational Ph.D. work, [**Jäger: Automated Telephone Call Traceback**](https://www.sigsac.org/ccs/CCS2024/program/awards.html#:~:text=Kim%2C%20H.%20Lee-,J%C3%A4ger%3A%20Automated%20Telephone%20Call%20Traceback,-Authors%3A%20D.%20Adei){:target="_blank"}, provides one of the first automated methods for tracing fraudulent calls to their source. This research was honored with both the **Distinguished Paper Award** and the **Distinguished Artifact Award** at ACM CCS 2024.
-
----
-
-<!-- I am on track to graduate in **Spring 2026** and am actively seeking full-time research or engineering roles where I can solve impactful, real-world security challenges. -->
-
-📄 [**View my Resume**](../files/david-cv.pdf){:target="_blank"}
-
-For a deep dive into telephony security, visit our research hub: [**robocall.science**](https://robocall.science){:target="_blank"}

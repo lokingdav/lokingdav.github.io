@@ -1,0 +1,28 @@
+# Research areas, in the order they appear in the book on /research/.
+# `name` must match the `area:` field of each paper in _publications/.
+# `color` is the area's ink colour, `bg` its light tint.
+# `key` picks the illustration (_includes/site/area-art.html); `icon` names a line icon (_includes/site/icon.html).
+
+- name: "Software supply chain security"
+  key: "supply"
+  icon: "package"
+  short: "Supply chain"
+  color: "#0F766E"
+  bg: "#E3F4F1"
+  blurb: "Using LLMs and program analysis to find malicious and vulnerable open-source code."
+
+- name: "Cryptography & distributed systems"
+  key: "crypto"
+  icon: "lock"
+  short: "Cryptography"
+  color: "#6D28D9"
+  bg: "#EFE8FD"
+  blurb: "Recovering secrets without trusting the cloud, and safer blockchain transactions."
+
+- name: "Telephony security"
+  key: "telephony"
+  icon: "phone"
+  short: "Telephony"
+  color: "#C2410C"
+  bg: "#FCEADF"
+  blurb: "Tracing robocalls and authenticating callers on the phone network."

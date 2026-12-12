@@ -1,4 +1,7 @@
 ---
+cover_icon: "book"
+cover_tone: "teal"
+excerpt: "Takeaways from turning Jäger from a whiteboard idea into an award-winning paper and artifact."
 layout: single
 title: "More Than a Paper: Lessons From an Award-Winning Research Project"
 date: 2025-01-10

@@ -1,0 +1,40 @@
+---
+layout: default
+---
+<article class="post wrap wrap--narrow">
+  <a class="back-link" href="{{ base_path }}/blogs/">← Blog</a>
+  <header class="post-head">
+    <div class="meta-row mono">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
+      <span aria-hidden="true">·</span>
+      <span>{% include site/read-time.html content=content %}</span>
+      {% if page.tags.size > 0 %}<span aria-hidden="true">·</span><span class="accent">{{ page.tags | slice: 0, 3 | join: ", " }}</span>{% endif %}
+    </div>
+    <h1 class="post-title">{{ page.title }}</h1>
+    <div class="byline">
+      <img src="{{ base_path }}/images/{{ site.author.avatar }}" alt="" width="44" height="44">
+      <div>
+        <span class="byline__name">{{ site.author.name }}</span>
+        <span class="byline__role">{{ site.author.role }}</span>
+      </div>
+    </div>
+  </header>
+  <div class="post-body prose">
+    {{ content }}
+  </div>
+  <footer class="post-foot">
+    {% if page.tags.size > 0 %}
+    <ul class="tags" aria-label="Tags">{% for tag in page.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+    {% endif %}
+    <nav class="post-pager" aria-label="More posts">
+      {% if page.previous %}
+      <a href="{{ base_path }}{{ page.previous.url }}"><span class="mono">← Previous</span><span class="post-pager__title">{{ page.previous.title }}</span></a>
+      {% endif %}
+      {% if page.next %}
+      <a class="post-pager__next" href="{{ base_path }}{{ page.next.url }}"><span class="mono">Next →</span><span class="post-pager__title">{{ page.next.title }}</span></a>
+      {% else %}
+      <a class="post-pager__next" href="{{ base_path }}/blogs/"><span class="mono">All posts →</span><span class="post-pager__title">Browse the archive</span></a>
+      {% endif %}
+    </nav>
+  </footer>
+</article>

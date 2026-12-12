@@ -1,0 +1,13 @@
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__about">
+      <span class="site-footer__name">{{ site.author.name }}, Ph.D.</span>
+      <span>{{ site.author.bio }}</span>
+    </div>
+    <div class="site-footer__links mono">
+      {% include site/social-links.html %}
+      {% unless site.atom_feed.hide %}<a href="{{ base_path }}/feed.xml">{% include site/icon.html name="rss" %}RSS</a>{% endunless %}
+    </div>
+  </div>
+  <div class="wrap site-footer__legal">&copy; {{ site.time | date: '%Y' }} {{ site.author.name }} · Built with Jekyll</div>
+</footer>

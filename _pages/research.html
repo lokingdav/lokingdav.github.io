@@ -1,0 +1,185 @@
+---
+layout: default
+title: "Research"
+permalink: /research/
+nav_id: research
+body_class: "page--book"
+scripts: [book.js]
+excerpt: "Research papers and preprints by David L. Adei in telephony security, applied cryptography and software security."
+---
+{% include base_path %}
+{% assign by_date = site.publications | sort: "date" %}
+{% assign newest_first = by_date | reverse %}
+{% assign roman = "I,II,III,IV,V,VI,VII,VIII,IX,X,XI,XII,XIII,XIV,XV,XVI,XVII,XVIII,XIX,XX" | split: "," %}
+{% comment %} Areas come from _data/research_areas.yml; papers run newest first within each area. {% endcomment %}
+{% assign pubs = "" | split: "" %}
+{% assign areas = "" | split: "" %}
+{% assign area_names = "|" %}
+{% for a in site.data.research_areas %}
+  {% assign area_names = area_names | append: a.name | append: "|" %}
+  {% assign in_area = newest_first | where: "area", a.name %}
+  {% if in_area.size > 0 %}{% assign areas = areas | push: a %}{% endif %}
+  {% for p in in_area %}{% assign pubs = pubs | push: p %}{% endfor %}
+{% endfor %}
+{% for p in newest_first %}{% assign key = "|" | append: p.area | append: "|" %}{% unless area_names contains key %}{% assign pubs = pubs | push: p %}{% endunless %}{% endfor %}
+{% assign award_count = 0 %}{% assign top_count = 0 %}{% assign coauthor_count = 0 %}{% assign people = "|" %}
+{% for p in pubs %}
+  {% assign award_count = award_count | plus: p.awards.size %}
+  {% if p.top_tier %}{% assign top_count = top_count | plus: 1 %}{% endif %}
+  {% assign names = p.authors | split: "," %}
+  {% for raw in names %}{% assign nm = raw | strip %}{% assign key = "|" | append: nm | append: "|" %}
+    {% unless nm == "David Adei" or people contains key %}{% assign people = people | append: nm | append: "|" %}{% assign coauthor_count = coauthor_count | plus: 1 %}{% endunless %}
+  {% endfor %}
+{% endfor %}
+{% assign venues = "" | split: "" %}
+{% for p in by_date reversed %}{% unless p.venue_short == "arXiv" or venues contains p.venue_short %}{% assign venues = venues | push: p.venue_short %}{% endunless %}{% endfor %}
+{% assign last_page = pubs.size | plus: 1 %}
+{% assign total = pubs.size | plus: 5 %}
+{% assign odd = total | modulo: 2 %}
+
+<div class="book-page">
+  <div class="wrap book-page__inner">
+    <header class="page-head page-head--row">
+      <div>
+        <p class="eyebrow">Papers &amp; preprints</p>
+        <h1 class="page-title">Research</h1>
+        <p class="page-intro">Pick a paper from the contents, or turn the page.</p>
+      </div>
+      <a class="mono" href="{{ base_path }}/publications/">View as a plain list →</a>
+    </header>
+
+    <div class="book-shell" data-book-shell>
+      <button type="button" class="hand-btn hand-btn--prev" data-book-prev aria-label="Previous page">{% include site/arrow-hand.html rotate="-90" %}</button>
+      <div class="book" data-book data-interval="6">
+        <div class="book__cover">
+          <div class="book__stage" data-book-stage>
+            <div class="book__slot book__slot--left" data-slot="left"></div>
+            <div class="book__slot book__slot--right" data-slot="right"></div>
+            <div class="book__spine" aria-hidden="true"></div>
+            <div class="book__leaf" data-leaf aria-hidden="true" hidden>
+              <div class="book__face book__face--front"></div>
+              <div class="book__face book__face--back"></div>
+            </div>
+          </div>
+          <div class="book__ribbon" aria-hidden="true"></div>
+        </div>
+      </div>
+      <button type="button" class="hand-btn hand-btn--next" data-book-next aria-label="Next page">{% include site/arrow-hand.html rotate="90" %}</button>
+    </div>
+
+    <div class="book-controls">
+      <div class="book-controls__dots" data-book-dots></div>
+      <div class="book-controls__row mono">
+        <span data-book-status aria-live="polite"></span>
+        <button type="button" class="link-btn" data-book-auto aria-pressed="true"><span class="auto-dot" aria-hidden="true"></span><span data-book-auto-label>Turning pages · pause</span></button>
+        <button type="button" class="link-btn accent" data-book-contents>Back to contents</button>
+      </div>
+    </div>
+    <noscript><p class="page-intro">The interactive book needs JavaScript. See the <a href="{{ base_path }}/publications/">plain list of papers</a>.</p></noscript>
+  </div>
+</div>
+
+<div class="book__source" data-book-source hidden>
+  <section class="bpage bpage--endpaper" data-label="Title page">
+    <div class="bpage__body bpage__body--center">
+      <div class="exlibris"><span class="mono">Ex libris</span><span class="exlibris__name">{{ site.author.name }}</span></div>
+    </div>
+  </section>
+
+  <section class="bpage bpage--title" data-label="Title page">
+    {% include site/book-chrome.html left="Research" right=site.author.name %}
+    <div class="bpage__body titlepage">
+      <h2>Research</h2>
+      <span class="titlepage__sub">Papers in security &amp; privacy, {{ by_date.first.date | date: "%Y" }} – {{ by_date.last.date | date: "%Y" }}</span>
+      <span class="titlepage__author">{{ site.author.name }}, Ph.D.</span>
+      <div class="areabar" aria-hidden="true">{% for a in areas %}{% assign c = pubs | where: "area", a.name %}<i style="flex: {{ c.size }}; background: {{ a.color }}"></i>{% endfor %}</div>
+      <div class="arealegend">{% for a in areas %}{% assign c = pubs | where: "area", a.name %}<span><b style="background: {{ a.color }}"></b>{{ a.short }} · {{ c.size }}</span>{% endfor %}</div>
+      <div class="statgrid">
+        <div class="statbox">{% include site/icon.html name="paper" %}<div><strong>{{ pubs.size }}</strong><span>papers &amp; preprints</span></div></div>
+        <div class="statbox">{% include site/icon.html name="globe" %}<div><strong>{{ top_count }}</strong><span>at top-tier venues</span></div></div>
+        <div class="statbox statbox--gold">{% include site/icon.html name="award" %}<div><strong>{{ award_count }}</strong><span>distinguished awards</span></div></div>
+        <div class="statbox">{% include site/icon.html name="users" %}<div><strong>{{ coauthor_count }}</strong><span>co-authors</span></div></div>
+      </div>
+      <div class="venuelist"><span class="venuelist__label">Published at</span>
+        <div class="venuelist__chips">{% for v in venues %}<span>{% include site/venue-key.html venue=v %}{% if vkey != "" %}<img class="mark" src="{{ base_path }}/images/logos/{{ site.data.orgs[vkey].logo }}" alt="">{% endif %}{{ v }}</span>{% endfor %}</div>
+      </div>
+    </div>
+    <div class="bpage__num">Turn the page for contents →</div>
+  </section>
+
+  <section class="bpage" data-label="Contents">
+    {% include site/book-chrome.html left=site.author.name right="Contents" %}
+    <div class="bpage__body">
+      <h2 class="bpage__h">Contents</h2>
+      {% for a in areas %}{% assign c = pubs | where: "area", a.name %}
+      <div class="toc__part" style="color: {{ a.color }}"><i style="background: {{ a.bg }}">{% include site/icon.html name=a.icon %}</i>{{ a.name }} <span>· {{ c.size }}</span></div>
+      {% for p in pubs %}{% if p.area == a.name %}
+      <button type="button" class="toc__entry" data-goto="{{ forloop.index0 | plus: 4 }}">
+        <span class="toc__num">{{ roman[forloop.index0] }}</span>
+        <span class="toc__text"><span class="toc__title">{{ p.title }}</span><span class="toc__venue">{{ p.venue_short }} {{ p.date | date: "%Y" }}{% if p.awards.size > 0 %} · <span class="toc__award">★ {{ p.awards.size }} award{% if p.awards.size > 1 %}s{% endif %}</span>{% endif %}</span></span>
+        <span class="toc__page">{{ forloop.index }}</span>
+      </button>
+      {% endif %}{% endfor %}
+      {% endfor %}
+    </div>
+    <div class="bpage__num">i</div>
+  </section>
+
+  <section class="bpage" data-label="Contents">
+    {% include site/book-chrome.html left="Research" right="Preface" %}
+    <div class="bpage__body">
+      <h2 class="bpage__h">Preface</h2>
+      <p>These papers share one goal: keeping people and software safe from abuse in systems they already rely on, from open-source package registries to cloud backups and the telephone network.</p>
+      <p>Each page is one paper: its title, authors, venue, abstract and links.</p>
+      <div class="areacards">
+        {% for a in areas %}<div class="areacard" style="background: {{ a.bg }}"><b style="color: {{ a.color }}">{% include site/icon.html name=a.icon %}{{ a.name }}</b><span>{{ a.blurb }}</span></div>{% endfor %}
+      </div>
+    </div>
+    <div class="bpage__num">ii</div>
+  </section>
+
+  {% for p in pubs %}
+  {% assign first_author = p.authors | split: "," | first | split: " " | last %}
+  {% assign n_authors = p.authors | split: "," | size %}
+  {% assign a = site.data.research_areas | where: "name", p.area | first %}
+  {% assign ac = a.color | default: "#2346D3" %}{% assign abg = a.bg | default: "#EEF2FF" %}
+  <section class="bpage bpage--paper" data-label="Chapter {{ roman[forloop.index0] }}" style="--a: {{ ac }}; --a-bg: {{ abg }}">
+    <div class="bpage__band"><span>{% include site/icon.html name=a.icon %}Chapter {{ roman[forloop.index0] }}</span><span>{{ p.area }}</span></div>
+    <div class="bpage__body paperpage">
+      <h2 class="paperpage__title"><a href="{{ base_path }}{{ p.url }}">{{ p.title }}</a></h2>
+      <p class="paperpage__authors">{% include site/authors.html authors=p.authors %}</p>
+      <div class="paperpage__venue"><span class="tag tag--area">{% include site/venue-key.html venue=p.venue_short %}{% if vkey != "" %}<img class="mark" src="{{ base_path }}/images/logos/{{ site.data.orgs[vkey].logo }}" alt="">{% endif %}{{ p.venue_short }} {{ p.date | date: "%Y" }}</span>{% for aw in p.awards %}<span class="tag tag--award">★ {{ aw | remove: " Award" }}</span>{% endfor %}</div>
+      <p class="paperpage__abstract">{{ p.short_abstract | default: p.summary }}</p>
+      <div class="paperpage__foot">
+        <div class="paperpage__links">
+          {% for l in p.links %}<a href="{{ l.url }}">{% include site/link-icon.html label=l.label %}{{ l.label }}</a>{% endfor %}
+          <a class="is-plain" href="{{ base_path }}{{ p.url }}">Full abstract →</a>
+        </div>
+        <span class="paperpage__cite">Cite as: {{ first_author }}{% if n_authors > 2 %} et al.{% elsif n_authors == 2 %} &amp; {{ p.authors | split: "," | last | split: " " | last }}{% endif %}, {{ p.venue_short }} {{ p.date | date: "%Y" }}.</span>
+      </div>
+    </div>
+    <div class="bpage__num">{{ forloop.index }}</div>
+  </section>
+  {% endfor %}
+
+  <section class="bpage" data-label="Further reading">
+    {% include site/book-chrome.html left="Research" right="Further reading" %}
+    <div class="bpage__body colophon">
+      <h2 class="bpage__h">Further reading</h2>
+      <p>More chapters are being written. Until then, the full record lives here:</p>
+      <ul>
+        <li><a href="{{ base_path }}/publications/">All papers as a list <span>→</span></a></li>
+        <li><a href="{{ base_path }}/in-the-news/">Talks &amp; news <span>→</span></a></li>
+        {% if site.author.orcid %}<li><a href="{{ site.author.orcid }}">ORCID <span>↗</span></a></li>{% endif %}
+        {% if site.author.googlescholar %}<li><a href="{{ site.author.googlescholar }}">Google Scholar <span>↗</span></a></li>{% endif %}
+        {% if site.author.github %}<li><a href="https://github.com/{{ site.author.github }}">GitHub <span>↗</span></a></li>{% endif %}
+      </ul>
+      <p class="colophon__fin">Set in Newsreader and Inter.<br>Fin.</p>
+    </div>
+    <div class="bpage__num">{{ last_page }}</div>
+  </section>
+
+  {% if odd == 1 %}
+  <section class="bpage bpage--endpaper" data-label="Further reading"><div class="bpage__body"></div></section>
+  {% endif %}
+</div>

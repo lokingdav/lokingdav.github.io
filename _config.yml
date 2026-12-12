@@ -8,10 +8,10 @@
 
 # Basic Site Settings
 locale                   : "en-US"
-title                    : "David's Homepage"
+title                    : "David L. Adei"
 title_separator          : "-"
 name                     : &name "David L. Adei"
-description              : &description "even the best can be better"
+description              : &description "David L. Adei, Ph.D. Research engineer at Socket Labs working on software supply chain security, with research in applied cryptography and telephony security."
 url                      : https://david.adei.love # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "lokingdav/lokingdav.github.io"
@@ -21,18 +21,21 @@ repository               : "lokingdav/lokingdav.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile.jpg"
+  avatar           : "new-profile-web.jpg"
   name             : "David L. Adei"
   pronouns         : # example: "she/her"  
-  bio              : "Even the best can be better"
+  bio              : "Research engineer at Socket Labs, working on software supply chain security."
+  role             : "Research engineer · Security"
+  current_position : "Research Engineer, [Socket Labs](https://socket.dev/labs)" # shown on the home page; markdown allowed
   location         : "Raleigh, NC"
-  employer         : "North Carolina State University"
+  employer         : "Socket Labs"
+  research_hub     : "https://robocall.science"
   uri              : # URL
   email            : "lokingdav@gmail.com" 
 
   # Academic websites
   arxiv            : # URL - Update with the correct link to your profile
-  googlescholar    : # "https://scholar.google.com/citations?user=yourgoogleid"
+  googlescholar    : "https://scholar.google.com/citations?user=7Q4kcA8AAAAJ"
   impactstory      : # URL
   orcid            : "https://orcid.org/0009-0007-9857-6671"
   semantic         : # URL
@@ -57,7 +60,7 @@ author:
   keybase          : # Username
   instagram        : # Username
   lastfm           : # Username
-  linkedin         : # Username
+  linkedin         : "lokingdav"
   mastodon         : # URL
   medium           : # URL
   pinterest        : # Username
@@ -230,7 +233,7 @@ defaults:
       path: ""
       type: posts
     values:
-      layout: single
+      layout: post
       author_profile: true
       read_time: true
       comments: true
@@ -241,14 +244,14 @@ defaults:
       path: ""
       type: pages
     values:
-      layout: single
+      layout: page
       author_profile: true
   # _teaching
   - scope:
       path: ""
       type: teaching
     values:
-      layout: single
+      layout: page
       author_profile: true
       share: true
       comments: true
@@ -257,7 +260,7 @@ defaults:
       path: ""
       type: publications
     values:
-      layout: single
+      layout: publication
       author_profile: true
       share: true
       comments: true
@@ -266,7 +269,7 @@ defaults:
       path: ""
       type: portfolio
     values:
-      layout: single
+      layout: page
       author_profile: true
       share: true
       comment: true
@@ -275,7 +278,7 @@ defaults:
       path: ""
       type: talks
     values:
-      layout: talk
+      layout: page
       author_profile: true
       share: true
 

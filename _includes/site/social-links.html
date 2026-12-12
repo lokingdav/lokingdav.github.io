@@ -1,0 +1,8 @@
+{% assign a = site.author %}
+{% if a.email %}<a href="mailto:{{ a.email }}" aria-label="Email">{% include site/icon.html name="mail" %}<span>Email</span></a>{% endif %}
+{% if a.github %}<a href="https://github.com/{{ a.github }}" aria-label="GitHub"><img class="mark" src="{{ base_path }}/images/logos/github.svg" alt=""><span>GitHub</span></a>{% endif %}
+{% if a.googlescholar %}<a href="{{ a.googlescholar }}" aria-label="Google Scholar"><img class="mark" src="{{ base_path }}/images/logos/googlescholar.svg" alt=""><span>Google Scholar</span></a>{% endif %}
+{% if a.orcid %}<a href="{{ a.orcid }}" aria-label="ORCID"><img class="mark" src="{{ base_path }}/images/logos/orcid.svg" alt=""><span>ORCID</span></a>{% endif %}
+{% if a.linkedin %}<a href="https://www.linkedin.com/in/{{ a.linkedin }}" aria-label="LinkedIn"><img class="mark" src="{{ base_path }}/images/logos/linkedin.svg" alt=""><span>LinkedIn</span></a>{% endif %}
+{% if a.twitter %}<a href="https://x.com/{{ a.twitter }}" aria-label="X"><img class="mark" src="{{ base_path }}/images/logos/x.svg" alt=""><span>X</span></a>{% endif %}
+{% if include.hub and a.research_hub %}<a href="{{ a.research_hub }}" aria-label="{{ a.research_hub | remove: 'https://' }}">{% include site/icon.html name="phone" %}<span>{{ a.research_hub | remove: "https://" }}</span></a>{% endif %}

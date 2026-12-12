@@ -1,0 +1,1 @@
+{% assign me = site.author.name | remove: " L." %}{% assign parts = include.authors | split: me %}{{ parts[0] }}<strong>{{ me }}</strong>{{ parts[1] }}

@@ -1,36 +1,55 @@
 ---
-layout: archive
-title: ""
+layout: default
+title: "Research — all papers"
 permalink: /publications/
-author_profile: true
+nav_id: research
+scripts: [filter.js]
+excerpt: "All papers and preprints by David L. Adei."
 ---
-
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
-
 {% include base_path %}
+{% assign pubs = site.publications | sort: "date" | reverse %}
+{% assign n_conf = site.publications | where: "category", "conferences" | size %}
+{% assign n_pre = site.publications | where: "category", "preprints" | size %}
+<div class="wrap page">
+  <header class="page-head page-head--row">
+    <div>
+      <p class="eyebrow">Papers &amp; preprints</p>
+      <h1 class="page-title">Research</h1>
+      <p class="page-intro">Peer-reviewed papers and preprints in telephony security, applied cryptography and software security.</p>
+    </div>
+    <a class="mono" href="{{ base_path }}/research/">Open as a book →</a>
+  </header>
 
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
+  <div class="filters" role="group" aria-label="Filter papers" data-filters>
+    <button type="button" class="filter" data-filter="all" aria-pressed="true">All <span class="mono">{{ pubs.size }}</span></button>
+    <button type="button" class="filter" data-filter="conferences" aria-pressed="false">Conference papers <span class="mono">{{ n_conf }}</span></button>
+    <button type="button" class="filter" data-filter="preprints" aria-pressed="false">Preprints <span class="mono">{{ n_pre }}</span></button>
+  </div>
+
+  {% assign years = pubs | group_by_exp: "p", "p.date | date: '%Y'" %}
+  {% for y in years %}
+  <section class="year-group" data-year-group>
+    <h2 class="year-group__year">{{ y.name }}</h2>
+    <div class="year-group__items">
+      {% for p in y.items %}
+      <article class="pub" data-category="{{ p.category }}">
+        <div class="chips">
+          <span class="chip chip--venue">{% include site/venue-key.html venue=p.venue_short %}{% if vkey != "" %}<img class="mark" src="{{ base_path }}/images/logos/{{ site.data.orgs[vkey].logo }}" alt="">{% endif %}{{ p.venue_short }} {{ p.date | date: "%Y" }}</span>
+          <span class="mono muted">{% if p.category == "preprints" %}Preprint{% else %}Conference{% endif %}</span>
+          {% for aw in p.awards %}<span class="chip chip--award">★ {{ aw }}</span>{% endfor %}
+        </div>
+        <h3 class="pub__title"><a href="{{ base_path }}{{ p.url }}">{{ p.title }}</a></h3>
+        <p class="pub__authors">{% include site/authors.html authors=p.authors %}</p>
+        <p class="pub__venue">{{ p.venue }}</p>
+        <p class="pub__summary">{{ p.summary }}</p>
+        <details class="pub__abstract">
+          <summary>Abstract</summary>
+          <div class="prose">{{ p.content }}</div>
+        </details>
+        {% if p.links.size > 0 %}<div class="btn-row btn-row--small">{% for l in p.links %}<a class="btn btn--soft" href="{{ l.url }}">{% include site/link-icon.html label=l.label %}{{ l.label }}</a>{% endfor %}</div>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
   {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
-{% endif %}
-
-
-
+</div>

@@ -1,0 +1,97 @@
+# Content of the /cv/ page. Downloadable PDFs: files/david-cv.pdf (research) and files/david-cv-industry.pdf (industry), built from ../david-resume.
+# `logo` and `logos` are keys from _data/orgs.yml.
+
+summary: "Research engineer at Socket Labs working on software supply chain security. 9+ years across industry and research, from cryptographic protocols to AI-driven malware detection."
+
+education:
+  - degree: "Ph.D. and M.Sc., Computer Science"
+    logo: ncstate
+    school: "North Carolina State University, Raleigh, NC"
+    detail: "Network security, distributed systems, applied cryptography · Advisor: Dr. Bradley Reaves"
+    years: "2022 – 2026"
+  - degree: "B.Sc., Computer Science"
+    logo: knust
+    school: "Kwame Nkrumah University of Science & Technology, Kumasi, Ghana"
+    detail: "First Class Honors · Best Computer Science Student"
+    years: "2015 – 2019"
+
+experience:
+  - role: "Research Engineer"
+    org: "Socket Labs"
+    logo: socket
+    years: "Jun 2026 – now"
+    detail: "Software supply chain security: malware detection and campaign clustering for malicious open-source packages, and a preprocessing pipeline that de-obfuscates, unbundles and unminifies package source so AI detectors see more code at lower token cost."
+  - role: "Graduate Research Assistant"
+    org: "WSPR Lab, NC State University"
+    logo: wspr
+    years: "Aug 2022 – 2026"
+    detail: "Built a call traceback system supporting 120K+ daily calls, a distributed metadata-delivery system with estimated 99.9999% availability, and cryptographic libraries for witness encryption, VOPRF and BBS signatures."
+  - role: "Senior Software Developer"
+    org: "Scopic Software"
+    logo: scopic
+    years: "Oct 2021 – Aug 2022"
+  - role: "Senior Software Engineer"
+    org: "Cmunily"
+    logo: cmunily
+    years: "Nov 2020 – Oct 2021"
+  - role: "Software Engineer"
+    org: "Clearcare Solutions"
+    logo: clearcare
+    years: "Nov 2019 – Oct 2020"
+  - role: "Senior Software Engineer"
+    org: "W3MSYS"
+    logo: w3msys
+    years: "Jan 2017 – Nov 2019"
+
+awards:
+  - name: "The Purple Shield"
+    logo: socket
+    detail: "Security, Socket, 2026"
+  - name: "Graduate Merit Award"
+    logo: ncstate
+    detail: "$3,000 · NC State College of Engineering, 2025"
+  - name: "Distinguished Paper Award"
+    logo: acm
+    detail: "ACM CCS, 2024"
+  - name: "Distinguished Artifact Award"
+    logo: acm
+    detail: "ACM CCS, 2024"
+  - name: "First Class Honors"
+    logo: knust
+    detail: "KNUST, 2019"
+
+service:
+  - name: "Program Committee"
+    logos: [usenix, acm]
+    detail: "USENIX Security, ACM WWW, 2027"
+  - name: "Artifact Evaluation Committee"
+    logos: [ieee]
+    detail: "IEEE S&P, 2026"
+  - name: "Sub-reviewer"
+    logos: [usenix, ndss, acm, ieee]
+    detail: "USENIX Security, NDSS, WiSec 2026; IEEE S&P 2024–2026"
+  - name: "Invited speaker"
+    logos: [sipforum]
+    detail: "SIPNOC 2025; NC Cybersecurity Symposium 2025"
+
+software:
+  - name: "BBS Group Signatures"
+    logo: denseid
+    url: "https://github.com/dense-identity/bbsgroupsig"
+    detail: "Optimized BBS04 group signatures with threshold variants."
+    stack: "C++ · Go"
+  - name: "BLS Witness Encryption"
+    logo: wspr
+    url: "https://github.com/wspr-ncsu/BLS-Witness-Encryption"
+    detail: "Efficient witness encryption built on BLS signatures."
+    stack: "C++ · Python"
+  - name: "libdia"
+    logo: github
+    url: "https://github.com/lokingdav/libdia"
+    detail: "Dynamic identity authentication: BBS+, VOPRF, message franking."
+    stack: "C++ · Go · Kotlin"
+  - name: "Jäger"
+    logo: wspr
+    url: "https://github.com/wspr-ncsu/jaeger"
+    detail: "The award-winning call traceback system."
+    stack: "Python · C++"

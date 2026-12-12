@@ -1,4 +1,7 @@
 ---
+cover_icon: "mic"
+cover_tone: "coral"
+excerpt: "A whirlwind week in Salt Lake City, presenting Jäger and hearing it announced twice at the awards ceremony."
 title: 'ACM CCS 2024 Conference Experience: A Week of Inspiration'
 date: 2024-10-17
 permalink: /posts/2024/10/17-acm-ccs-24/

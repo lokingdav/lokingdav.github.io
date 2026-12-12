@@ -1,0 +1,1 @@
+{% assign rt_words = include.content | strip_html | number_of_words %}{% assign rt_min = rt_words | plus: 159 | divided_by: 160 %}{% if rt_min < 1 %}{% assign rt_min = 1 %}{% endif %}{{ rt_min }} min read

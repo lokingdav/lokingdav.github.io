@@ -1,0 +1,4 @@
+{% comment %}
+  Drawn cover for a blog post. Set `cover_icon` (an icon name) and `cover_tone`
+  (cobalt | teal | violet | coral) in a post's front matter; otherwise a pen icon and a tone by position.
+{% endcomment %}{% assign tones = "cobalt,teal,coral,violet" | split: "," %}{% assign ti = include.index | modulo: 4 %}{% assign ctone = include.post.cover_tone | default: tones[ti] %}{% assign cicon = include.post.cover_icon | default: "pen" %}<span class="cover cover--{{ ctone }}{% if include.class %} {{ include.class }}{% endif %}" aria-hidden="true">{% include site/icon.html name=cicon class="cover__icon" %}</span>

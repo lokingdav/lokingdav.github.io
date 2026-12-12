@@ -1,0 +1,16 @@
+{% assign current = page.nav_id %}{% if current == nil %}{% if page.collection == "posts" %}{% assign current = "blog" %}{% elsif page.collection == "publications" %}{% assign current = "research" %}{% endif %}{% endif %}
+<header class="site-header">
+  <nav class="site-nav wrap" aria-label="Main">
+    <a class="brand" href="{{ base_path }}/">
+      <span class="brand__mark" aria-hidden="true">dla</span>
+      <span class="brand__name">{{ site.author.name | remove: " L." }}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links" data-nav-toggle>{% include site/icon.html name="menu" %}<span>Menu</span></button>
+    <ul class="site-nav__links" id="site-nav-links">
+      {% for link in site.data.navigation.main %}
+        {% if link.url contains '://' %}{% assign href = link.url %}{% else %}{% assign href = link.url | prepend: base_path %}{% endif %}
+        <li><a href="{{ href }}"{% if link.id == current %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>

@@ -1,0 +1,22 @@
+# Organisations shown with a logo across the site. Files live in images/logos/.
+# fit: contain (default, logo inside a white tile) | fill (logo fills the tile) | wide (short wide wordmark)
+# Without a logo, the tile shows `initials`.
+# Use a key with {% include site/org-logo.html key="ncstate" %}.
+
+ncstate:   { name: "North Carolina State University", logo: "ncstate.svg", fit: "fill" }
+knust:     { name: "Kwame Nkrumah University of Science & Technology", logo: "knust.png" }
+socket:    { name: "Socket", logo: "socket.png", fit: "fill" }
+wspr:      { name: "WSPR Lab", logo: "wspr.png", fit: "wide" }
+scopic:    { name: "Scopic Software", logo: "scopic.png" }
+cmunily:   { name: "Cmunily", initials: "C" }
+clearcare: { name: "Clearcare Solutions", logo: "clearcare.png" }
+w3msys:    { name: "W3MSYS", logo: "w3msys.png", fit: "fill" }
+acm:       { name: "ACM", logo: "acm.svg" }
+ieee:      { name: "IEEE", logo: "ieee-mark.png" }
+usenix:    { name: "USENIX", logo: "usenix-mark.png" }
+ndss:      { name: "NDSS", logo: "ndss.png" }
+iacr:      { name: "IACR", logo: "iacr.png" }
+sipforum:  { name: "SIP Forum", initials: "SIP", tone: "sip" }
+denseid:   { name: "Dense Identity", logo: "dense-id.png", fit: "fill" }
+github:    { name: "GitHub", logo: "github.svg" }
+arxiv:     { name: "arXiv", logo: "arxiv.svg" }
