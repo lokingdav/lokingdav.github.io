@@ -139,7 +139,7 @@ excerpt: "Research papers and preprints by David L. Adei in telephony security, 
   </section>
 
   {% for p in pubs %}
-  {% assign first_author = p.authors | split: "," | first | split: " " | last %}
+  {% assign first_author = p.authors | split: "," | first | split: " " | last %}{% if p.first_author_surname %}{% assign first_author = p.first_author_surname %}{% endif %}
   {% assign n_authors = p.authors | split: "," | size %}
   {% assign a = site.data.research_areas | where: "name", p.area | first %}
   {% assign ac = a.color | default: "#2346D3" %}{% assign abg = a.bg | default: "#EEF2FF" %}
